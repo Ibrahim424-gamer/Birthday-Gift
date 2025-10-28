@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Gift - Your Personal Space Memory</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.stars.min.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900">
+    <div id="vanta-bg" class="fixed inset-0 z-0"></div>
+    
+    <div class="relative z-10 min-h-screen">
+        <header class="py-6 px-4">
+            <div class="container mx-auto text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-2 animate-pulse">
+                    Birthday Gift 🎂✨
+                </h1>
+                <p class="text-lg md:text-xl text-purple-200">Discover what NASA saw in space on your special day</p>
+            </div>
+        </header>
+
+        <main class="container mx-auto px-4 py-8">
+            <section class="max-w-2xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-md rounded-3xl shadow-2xl p-8 md:p-12 border border-white/20">
+                    <div class="text-center mb-8">
+                        <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-pink-400 to-purple-400 rounded-full mb-4">
+                            <i data-feather="gift" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-semibold text-white mb-3">
+                            Find Your Cosmic Birthday Memory
+                        </h2>
+                        <p class="text-purple-200 text-sm md:text-base">
+                            Enter your birth date to receive a special message from the stars
+                        </p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="relative">
+                            <label for="birthDate" class="block text-sm font-medium text-purple-200 mb-2">
+                                Your Birth Date
+                            </label>
+                            <div class="relative">
+                                <input 
+                                    type="date" 
+                                    id="birthDate" 
+                                    name="birthDate"
+                                    max=""
+                                    class="w-full px-4 py-3 pl-12 bg-white/20 border border-purple-300/30 rounded-xl text-white placeholder-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent backdrop-blur-sm transition-all"
+                                >
+                                <div class="absolute left-3 top-3.5">
+                                    <i data-feather="calendar" class="w-5 h-5 text-purple-200"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button 
+                            id="showPhotoBtn" 
+                            class="w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-xl transform transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-purple-400/50 flex items-center justify-center gap-2 shadow-lg"
+                        >
+                            <i data-feather="sparkles" class="w-5 h-5"></i>
+                            Show My Space Photo
+                        </button>
+                    </div>
+                </div>
+
+                <div id="loadingState" class="hidden mt-8">
+                    <div class="bg-white/10 backdrop-blur-md rounded-3xl p-12 text-center">
+                        <div class="inline-flex items-center justify-center w-16 h-16">
+                            <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-purple-300"></div>
+                        </div>
+                        <p class="text-white mt-4 text-lg">Connecting to the cosmos...</p>
+                    </div>
+                </div>
+
+                <div id="resultSection" class="hidden mt-8">
+                    <div class="bg-white/10 backdrop-blur-md rounded-3xl shadow-2xl p-6 md:p-8 border border-white/20">
+                        <div class="text-center mb-6">
+                            <div class="inline-flex items-center gap-2 bg-gradient-to-r from-pink-400/20 to-purple-400/20 px-4 py-2 rounded-full">
+                                <i data-feather="star" class="w-4 h-4 text-yellow-300"></i>
+                                <span class="text-sm text-purple-200">Your Cosmic Birthday Gift</span>
+                            </div>
+                        </div>
+
+                        <div class="relative mb-6 rounded-2xl overflow-hidden shadow-xl">
+                            <img 
+                                id="spaceImage" 
+                                src="" 
+                                alt="NASA Space Image" 
+                                class="w-full h-auto block"
+                            >
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                                <p id="imageDate" class="text-white text-sm font-medium"></p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h3 id="imageTitle" class="text-2xl md:text-3xl font-bold text-white"></h3>
+                            <div class="flex items-center gap-2 text-purple-200 text-sm">
+                                <i data-feather="info" class="w-4 h-4"></i>
+                                <span id="imageExplanation" class="leading-relaxed"></span>
+                            </div>
+                            
+                            <div class="pt-4 border-t border-purple-400/20">
+                                <div class="flex items-center justify-between flex-wrap gap-2">
+                                    <div class="flex items-center gap-2 text-purple-200 text-sm">
+                                        <i data-feather="camera" class="w-4 h-4"></i>
+                                        <span id="imageCopyright"></span>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button 
+                                            id="shareBtn"
+                                            class="bg-purple-500/20 hover:bg-purple-500/30 text-white px-3 py-1.5 rounded-lg text-sm flex items-center gap-1 transition-all"
+                                        >
+                                            <i data-feather="share-2" class="w-4 h-4"></i>
+                                            Share
+                                        </button>
+                                        <button 
+                                            id="downloadBtn"
+                                            class="bg-pink-500/20 hover:bg-pink-500/30 text-white px-3 py-1.5 rounded-lg text-sm flex items-center gap-1 transition-all"
+                                        >
+                                            <i data-feather="download" class="w-4 h-4"></i>
+                                            Save
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="errorSection" class="hidden mt-8">
+                    <div class="bg-red-500/10 backdrop-blur-md rounded-3xl p-8 text-center border border-red-500/20">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-red-500/20 rounded-full mb-4">
+                            <i data-feather="alert-circle" class="w-8 h-8 text-red-300"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-2">Oops! Something went wrong</h3>
+                        <p class="text-red-200" id="errorMessage"></p>
+                        <button 
+                            id="retryBtn"
+                            class="mt-4 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-all"
+                        >
+                            Try Again
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="mt-16 pb-8">
+            <div class="container mx-auto px-4 text-center">
+                <p class="text-purple-200 text-sm">
+                    Made with 💜 using NASA's Hubble Birthday API
+                </p>
+                <div class="mt-2 flex items-center justify-center gap-4 text-purple-300 text-xs">
+                    <span>Birthday images from:</span>
+                    <a href="https://www.nasa.gov/" target="_blank" class="hover:text-white transition-colors">NASA</a>
+                    <span>•</span>
+                    <a href="https://hubblesite.org/" target="_blank" class="hover:text-white transition-colors">Hubble</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Set max date to today
+        document.getElementById('birthDate').max = new Date().toISOString().split('T')[0];
+    </script>
+    <script src="script.js"></script>
+    <script>feather.replace();</script>
+    <script>
+        VANTA.STARS({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0xffffff,
+            backgroundColor: 0x0,
+            showLines: false
+        });
+    </script>
+</body>
+</html>
